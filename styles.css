@@ -2323,13 +2323,13 @@ button.fm-hub-status.is-failed:hover {
 .fm-settings-about-item {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 4px;
   min-width: 0;
 }
 
 .fm-settings-about-label {
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-size: var(--font-ui-smaller);
   white-space: nowrap;
 }
@@ -2344,15 +2344,17 @@ button.fm-hub-status.is-failed:hover {
 }
 
 .fm-settings-about-sep {
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
+.fm-settings .fm-settings-about-value a,
 .fm-settings-about-value a {
   color: var(--text-muted);
   text-decoration: none;
   transition: color .15s ease;
 }
 
+.fm-settings .fm-settings-about-value a:hover,
 .fm-settings-about-value a:hover {
   color: var(--text-accent);
   text-decoration: underline;

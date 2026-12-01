@@ -1947,14 +1947,14 @@ var UI_STRINGS = {
     // 底部信息栏
     aboutTitle: "\u5173\u4E8E File Master",
     aboutDesc: "\u5728 Obsidian \u4E2D\u7BA1\u7406\u9644\u4EF6\u548C\u94FE\u63A5\uFF0C\u5E76\u901A\u8FC7\u81EA\u5EFA\u670D\u52A1\u5668\u5B58\u50A8\u4E0E\u5206\u4EAB\u6587\u4EF6\u3002",
-    aboutAuthor: "\u5F00\u53D1\u8005",
-    aboutRepo: "\u5B98\u65B9\u5F00\u6E90\u4ED3\u5E93",
+    aboutAuthor: "\u63D2\u4EF6\u4F5C\u8005",
+    aboutRepo: "\u5F00\u6E90\u4ED3\u5E93",
     aboutFeedback: "\u95EE\u9898\u53CD\u9988",
     aboutFeedbackLink: "\u6253\u5F00 GitHub Issues",
     aboutChangelog: "\u66F4\u65B0\u65E5\u5FD7",
     aboutServerCompat: "\u670D\u52A1\u7AEF\u517C\u5BB9\u8981\u6C42",
     aboutPluginVersion: "\u63D2\u4EF6\u7248\u672C",
-    aboutServerVersion: "\u670D\u52A1\u7AEF\u7248\u672C",
+    aboutServerVersion: "\u670D\u52A1\u7248\u672C",
     aboutLicense: "\u5F00\u6E90\u534F\u8BAE",
     aboutServerStatus: "\u5173\u8054\u670D\u52A1\u7AEF\u72B6\u6001",
     aboutServerOffline: "\u672A\u8FDE\u63A5",
@@ -12982,7 +12982,8 @@ var FileMasterSettingTab = class extends import_obsidian34.PluginSettingTab {
     const meta = footer.createDiv({ cls: "fm-settings-about-grid" });
     const addRow = (label, buildValue) => {
       const item = meta.createDiv({ cls: "fm-settings-about-item" });
-      item.createSpan({ cls: "fm-settings-about-label", text: label });
+      const colon = /[\u4e00-\u9fff]/.test(label) ? "\uFF1A" : ":";
+      item.createSpan({ cls: "fm-settings-about-label", text: `${label}${colon}` });
       const value = item.createSpan({ cls: "fm-settings-about-value" });
       buildValue(value);
     };

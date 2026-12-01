@@ -1,5 +1,10 @@
 # Changelog (file-master)
 
+## [1.3.1] - 2026-12-01
+
+- Left-align two-column metadata items in the settings About footer with colons and unified muted text/link colors, and standardize Chinese footer labels to equal 4-character width.
+- Make Simplified Chinese the default `README.md` with a linked `README.en.md`.
+
 ## [1.3.0] - 2026-11-27
 
 - Restore visible remove icons in the folder selector and give them larger touch targets on mobile.

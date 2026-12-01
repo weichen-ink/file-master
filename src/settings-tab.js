@@ -112,7 +112,8 @@ export class FileMasterSettingTab extends PluginSettingTab {
     const meta = footer.createDiv({ cls: 'fm-settings-about-grid' });
     const addRow = (label, buildValue) => {
       const item = meta.createDiv({ cls: 'fm-settings-about-item' });
-      item.createSpan({ cls: 'fm-settings-about-label', text: label });
+      const colon = /[\u4e00-\u9fff]/.test(label) ? '：' : ':';
+      item.createSpan({ cls: 'fm-settings-about-label', text: `${label}${colon}` });
       const value = item.createSpan({ cls: 'fm-settings-about-value' });
       buildValue(value);
     };
