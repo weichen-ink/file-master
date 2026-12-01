@@ -2087,8 +2087,7 @@ button.fm-hub-status.is-failed:hover {
 }
 
 .is-mobile .fm-settings .fm-settings-nav-item,
-.is-mobile .fm-settings .fm-settings-section>.setting-item.mod-toggle,
-.is-mobile .fm-settings .fm-settings-section>.setting-item:has(.checkbox-container) {
+.is-mobile .fm-settings .fm-settings-section>.setting-item.mod-toggle {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
@@ -2096,7 +2095,7 @@ button.fm-hub-status.is-failed:hover {
   gap: 12px;
 }
 
-.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle):not(:has(.checkbox-container)) {
+.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle) {
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
@@ -2108,7 +2107,7 @@ button.fm-hub-status.is-failed:hover {
   margin-top: 4px;
 }
 
-.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle):not(:has(.checkbox-container)) .setting-item-control {
+.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle) .setting-item-control {
   width: 100%;
   margin-top: 2px;
   padding-top: 0;
@@ -2117,15 +2116,14 @@ button.fm-hub-status.is-failed:hover {
   gap: 8px;
 }
 
-.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle):not(:has(.checkbox-container)) .setting-item-control :is(input[type='text'], input[type='password'], input[type='number'], input[type='url'], select, textarea) {
+.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle) .setting-item-control :is(input[type='text'], input[type='password'], input[type='number'], input[type='url'], select, textarea) {
   width: 100%;
   max-width: 100%;
   flex: 1 1 100%;
 }
 
 .is-mobile .fm-settings .fm-settings-nav-item .setting-item-control,
-.is-mobile .fm-settings .fm-settings-section>.setting-item.mod-toggle .setting-item-control,
-.is-mobile .fm-settings .fm-settings-section>.setting-item:has(.checkbox-container) .setting-item-control {
+.is-mobile .fm-settings .fm-settings-section>.setting-item.mod-toggle .setting-item-control {
   width: auto;
   flex: 0 0 auto;
   margin-top: 0;

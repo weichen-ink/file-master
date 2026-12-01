@@ -1,5 +1,10 @@
 # Changelog (file-master)
 
+## [1.3.3] - 2026-12-01
+
+- Remove `:has()` selectors from mobile settings CSS to avoid Obsidian CSS lint performance warnings.
+- Switch `README.md` to English with explicit `Installation` and `Usage` sections, linking to `README.zh-CN.md` for Simplified Chinese documentation.
+
 ## [1.3.2] - 2026-12-01
 
 - Hide Obsidian's native `.modal-header` inside custom-chrome modals on mobile to eliminate the empty top gap in the Hub dialog.
