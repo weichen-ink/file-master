@@ -1,5 +1,10 @@
 # Changelog (file-master)
 
+## [1.3.2] - 2026-12-01
+
+- Hide Obsidian's native `.modal-header` inside custom-chrome modals on mobile to eliminate the empty top gap in the Hub dialog.
+- Keep settings navigation chevrons and toggle switches right-aligned on mobile, and restore clear borders, backgrounds, and full-width alignment for settings inputs, selects, and textareas.
+
 ## [1.3.1] - 2026-12-01
 
 - Left-align two-column metadata items in the settings About footer with colons and unified muted text/link colors, and standardize Chinese footer labels to equal 4-character width.
