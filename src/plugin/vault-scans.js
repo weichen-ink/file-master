@@ -5,13 +5,88 @@ import { requireModal } from './modal-registry.js';
 import { addReference, createLocalReferenceMatcher, createTextReferenceMatcher, decodeValidPercentRuns, prepareDocumentTextForLocalScan } from '../references.js';
 import { Notice, TFile } from 'obsidian';
 
+const MAX_PLUGIN_CONFIG_BYTES = 2 * 1024 * 1024;
+const IGNORED_PLUGIN_CONFIG_KEYS = new Set(['publishedFiles', 'bookmarkMetadataCache']);
+
+function extractPluginConfigStrings(value, out, depth = 0) {
+  if (depth > 16 || value == null) return;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (trimmed) out.push(trimmed);
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) extractPluginConfigStrings(item, out, depth + 1);
+    return;
+  }
+  if (typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) {
+      if (depth === 0 && IGNORED_PLUGIN_CONFIG_KEYS.has(key)) continue;
+      extractPluginConfigStrings(child, out, depth + 1);
+    }
+  }
+}
+
+async function readPluginConfigDocuments(plugin, signal) {
+  const adapter = plugin?.app?.vault?.adapter;
+  if (!adapter || typeof adapter.list !== 'function' || typeof adapter.read !== 'function') {
+    return [];
+  }
+  const configDir = String(plugin.app.vault.configDir || '.obsidian').replace(/\/+$/, '');
+  const pluginsDir = `${configDir}/plugins`;
+  const selfId = String(plugin?.manifest?.id || 'file-master').toLowerCase();
+  let listing;
+  try {
+    listing = await adapter.list(pluginsDir);
+  } catch {
+    return [];
+  }
+  const folders = Array.isArray(listing?.folders) ? listing.folders : [];
+  const docs = [];
+  for (const folder of folders) {
+    if (signal?.aborted) throw new Error('SCAN_ABORTED');
+    const folderName = String(folder || '').split('/').pop()?.toLowerCase() || '';
+    if (!folderName || folderName === selfId) continue;
+    const dataPath = `${folder}/data.json`;
+    try {
+      if (typeof adapter.exists === 'function' && !(await adapter.exists(dataPath))) {
+        continue;
+      }
+      if (typeof adapter.stat === 'function') {
+        const st = await adapter.stat(dataPath);
+        if (st && typeof st.size === 'number' && st.size > MAX_PLUGIN_CONFIG_BYTES) {
+          continue;
+        }
+      }
+      const raw = await adapter.read(dataPath);
+      if (!raw || raw.length > MAX_PLUGIN_CONFIG_BYTES) continue;
+      let text = raw;
+      try {
+        const parsed = JSON.parse(raw);
+        const strings = [];
+        extractPluginConfigStrings(parsed, strings, 0);
+        text = strings.join('\n');
+      } catch {
+        // Malformed JSON: fall back to raw text scan
+      }
+      if (text) {
+        docs.push({ file: null, path: dataPath, rawText: text });
+      }
+    } catch {
+      // Ignore unreadable plugin config files
+    }
+  }
+  return docs;
+}
+
 // The plugin owns host state; these operations receive it explicitly.
 export async function buildVaultReferenceSnapshot(plugin, scanCtx = {}) {
   const {
     signal,
     onProgress,
     freshRead = false,
-    includeDocContents = true
+    includeDocContents = true,
+    includePluginConfigs = false
   } = scanCtx || {};
   const revision = plugin.referenceRevision || 0;
   const allFiles = plugin.app.vault.getFiles();
@@ -59,6 +134,18 @@ export async function buildVaultReferenceSnapshot(plugin, scanCtx = {}) {
       }
       for (const targetPath of Object.keys(targets || {})) {
         addReference(localReferences, targetPath, sourcePath);
+      }
+    }
+  }
+
+  if (includePluginConfigs) {
+    const configDocs = await readPluginConfigDocuments(plugin, signal);
+    for (const cfgDoc of configDocs) {
+      for (const target of matchLocal(cfgDoc.rawText)) {
+        addReference(localReferences, target, cfgDoc.path);
+      }
+      if (includeDocContents) {
+        docContents.push(cfgDoc);
       }
     }
   }
@@ -114,7 +201,8 @@ export async function scanUnusedFiles(plugin, options, scanCtx = {}) {
   const snapshot = await plugin.buildVaultReferenceSnapshot({
     signal,
     onProgress,
-    includeDocContents: Boolean(options?.scanRemote)
+    includeDocContents: Boolean(options?.scanRemote),
+    includePluginConfigs: true
   });
   const allowedGroups = new Set();
   if (options.typeNote) allowedGroups.add('note');

@@ -185,6 +185,56 @@ export function registerContextMenus(plugin) {
             });
         });
       }
+
+      const activeFile = plugin.app.workspace.getActiveFile();
+      const isNoteOrExcalidraw = Boolean(
+        activeFile && (
+          activeFile.extension === 'md' ||
+          activeFile.extension === 'excalidraw' ||
+          isExcalidrawFile(plugin.app, activeFile)
+        )
+      );
+      if (isNoteOrExcalidraw) {
+        const addNoteActions = (targetMenu, shortLabels) => {
+          targetMenu.addItem((sub) => {
+            sub
+              .setTitle(plugin.t(shortLabels ? 'menuSubMigrate' : 'menuActiveNoteMigrate'))
+              .setIcon('upload-cloud')
+              .onClick(() => migrateActiveNoteAttachments(plugin, activeFile));
+          });
+          targetMenu.addItem((sub) => {
+            sub
+              .setTitle(plugin.t(shortLabels ? 'menuSubDownload' : 'menuActiveNoteDownload'))
+              .setIcon('download-cloud')
+              .onClick(() => downloadActiveNoteRemoteAttachments(plugin, activeFile));
+          });
+          targetMenu.addItem((sub) => {
+            sub
+              .setTitle(plugin.t(shortLabels ? 'menuSubAstro' : 'menuActiveNoteAstro'))
+              .setIcon('external-link')
+              .onClick(() => copyActiveNoteForAstro(plugin, activeFile));
+          });
+          targetMenu.addItem((sub) => {
+            sub
+              .setTitle(plugin.t(shortLabels ? 'menuSubRefreshCache' : 'menuActiveNoteRefreshCache'))
+              .setIcon('refresh-cw')
+              .onClick(async () => {
+                const res = await refreshRemoteImageCache(plugin);
+                new Notice(plugin.t('noticeCacheRefreshed', { count: res.refreshedUrls }));
+              });
+          });
+        };
+
+        menu.addItem((item) => {
+          item.setTitle(plugin.t('menuActiveNoteGroup')).setIcon('folder');
+          const submenu = typeof item.setSubmenu === 'function' ? item.setSubmenu() : null;
+          if (submenu) {
+            addNoteActions(submenu, true);
+          } else {
+            item.onClick(() => migrateActiveNoteAttachments(plugin, activeFile));
+          }
+        });
+      }
     })
   );
 }

@@ -1623,7 +1623,7 @@ var UI_STRINGS = {
     noticeRemoteNotReady: "\u8BF7\u5148\u542F\u7528\u670D\u52A1\u5668\u5E76\u6D4B\u8BD5\u8FDE\u63A5\u3002",
     // 快捷控制中心
     hubBadge: "\u6587\u4EF6\u5DE5\u5177",
-    hubTitle: "File Master Hub",
+    hubTitle: "File Master",
     hubSubtitle: "\u544A\u522B\u5197\u4F59\u9644\u4EF6\u4E0E\u5931\u6548\u94FE\u63A5\uFF0C\u4E91\u7AEF\u79D2\u4F20\u52A0\u901F\u3001\u8FC1\u79FB\u540E\u6821\u9A8C\u5F15\u7528\uFF0C\u8BA9\u77E5\u8BC6\u5E93\u59CB\u7EC8\u8F7B\u91CF\u6574\u6D01",
     catFiles: "\u8FDC\u7A0B\u670D\u52A1\u5668",
     catGovernance: "\u4ED3\u5E93\u7BA1\u7406",
@@ -1941,9 +1941,9 @@ var UI_STRINGS = {
     excludedFoldersDesc: "\u4EE5\u9017\u53F7\u5206\u9694\u7684\u76EE\u5F55\u76F8\u5BF9\u8DEF\u5F84\uFF08\u5982 templates, protected\uFF09\u3002\u4E5F\u53EF\u76F4\u63A5\u5728\u6587\u4EF6\u6811\u53F3\u952E\u76EE\u5F55\u6DFB\u52A0\u6392\u9664",
     excludeLockedRemoteName: "\u8DF3\u8FC7\u53D7\u4FDD\u62A4\u7684\u670D\u52A1\u5668\u6587\u4EF6",
     excludeLockedRemoteDesc: "\u67E5\u627E\u672A\u5F15\u7528\u6587\u4EF6\u548C\u91CD\u590D\u6587\u4EF6\u65F6\uFF0C\u8DF3\u8FC7\u5F00\u542F\u9632\u5220\u9664\u4FDD\u62A4\u7684\u670D\u52A1\u5668\u6587\u4EF6",
-    openHubName: "File Master Hub",
+    openHubName: "File Master",
     openHubDesc: "\u68C0\u67E5\u94FE\u63A5\u3001\u6574\u7406\u6587\u4EF6\u5E76\u67E5\u770B\u77E5\u8BC6\u5E93\u6982\u89C8",
-    btnOpenHub: "\u6253\u5F00 File Master Hub",
+    btnOpenHub: "\u6253\u5F00 File Master",
     // 底部信息栏
     aboutTitle: "\u5173\u4E8E File Master",
     aboutDesc: "\u5728 Obsidian \u4E2D\u7BA1\u7406\u9644\u4EF6\u548C\u94FE\u63A5\uFF0C\u5E76\u901A\u8FC7\u81EA\u5EFA\u670D\u52A1\u5668\u5B58\u50A8\u4E0E\u5206\u4EAB\u6587\u4EF6\u3002",
@@ -1959,21 +1959,26 @@ var UI_STRINGS = {
     aboutServerStatus: "\u5173\u8054\u670D\u52A1\u7AEF\u72B6\u6001",
     aboutServerOffline: "\u672A\u8FDE\u63A5",
     // 右键上下文菜单
-    menuMigrateFolder: "File Master\uFF1A\u6279\u91CF\u4E0A\u4F20\u6B64\u76EE\u5F55\u7684\u9644\u4EF6...",
-    menuRemoveExclusion: "File Master\uFF1A\u4E0D\u518D\u8DF3\u8FC7\u6B64\u76EE\u5F55",
-    menuAddExclusion: "File Master\uFF1A\u626B\u63CF\u65F6\u8DF3\u8FC7\u6B64\u76EE\u5F55",
-    menuUploadCloud: "File Master\uFF1A\u4E0A\u4F20\u5230\u670D\u52A1\u5668\u5E76\u66F4\u65B0\u94FE\u63A5",
-    menuUploadProtected: "File Master\uFF1A\u4E0A\u4F20\u5230\u670D\u52A1\u5668\u4FDD\u62A4\u76EE\u5F55",
-    menuCopyRaw: "File Master\uFF1A\u590D\u5236\u539F\u6587\u4EF6\u94FE\u63A5\uFF08{name}\uFF09",
-    menuCopyWebp: "File Master\uFF1A\u590D\u5236 WebP \u94FE\u63A5",
-    menuDownloadToVault: "File Master\uFF1A\u4E0B\u8F7D\u5230\u77E5\u8BC6\u5E93\u5E76\u66F4\u65B0\u94FE\u63A5\uFF08{name}\uFF09",
-    menuLockRemote: "File Master\uFF1A\u5F00\u542F\u9632\u5220\u9664\u4FDD\u62A4\uFF08{name}\uFF09",
-    menuActiveNoteMigrate: "File Master\uFF1A\u4E0A\u4F20\u5F53\u524D\u7B14\u8BB0\u7684\u9644\u4EF6",
-    menuActiveNoteDownload: "File Master\uFF1A\u4E0B\u8F7D\u5F53\u524D\u7B14\u8BB0\u7684\u670D\u52A1\u5668\u9644\u4EF6",
-    menuActiveNoteAstro: "File Master\uFF1A\u590D\u5236\u5F53\u524D\u7B14\u8BB0\u5E76\u4F7F\u7528 WebP \u94FE\u63A5",
-    menuActiveNoteRefreshCache: "File Master\uFF1A\u5237\u65B0\u672C\u5730\u56FE\u7247\u7F13\u5B58",
+    menuMigrateFolder: "\u{1F4C1} File Master\uFF1A\u6279\u91CF\u4E0A\u4F20\u6B64\u76EE\u5F55\u7684\u9644\u4EF6...",
+    menuRemoveExclusion: "\u{1F4C1} File Master\uFF1A\u4E0D\u518D\u8DF3\u8FC7\u6B64\u76EE\u5F55",
+    menuAddExclusion: "\u{1F4C1} File Master\uFF1A\u626B\u63CF\u65F6\u8DF3\u8FC7\u6B64\u76EE\u5F55",
+    menuUploadCloud: "\u{1F4C1} File Master\uFF1A\u4E0A\u4F20\u5230\u670D\u52A1\u5668\u5E76\u66F4\u65B0\u94FE\u63A5",
+    menuUploadProtected: "\u{1F4C1} File Master\uFF1A\u4E0A\u4F20\u5230\u670D\u52A1\u5668\u4FDD\u62A4\u76EE\u5F55",
+    menuCopyRaw: "\u{1F4C1} File Master\uFF1A\u590D\u5236\u539F\u6587\u4EF6\u94FE\u63A5\uFF08{name}\uFF09",
+    menuCopyWebp: "\u{1F4C1} File Master\uFF1A\u590D\u5236 WebP \u94FE\u63A5",
+    menuDownloadToVault: "\u{1F4C1} File Master\uFF1A\u4E0B\u8F7D\u5230\u77E5\u8BC6\u5E93\u5E76\u66F4\u65B0\u94FE\u63A5\uFF08{name}\uFF09",
+    menuLockRemote: "\u{1F4C1} File Master\uFF1A\u5F00\u542F\u9632\u5220\u9664\u4FDD\u62A4\uFF08{name}\uFF09",
+    menuActiveNoteGroup: "\u{1F4C1} File Master\uFF1A\u5F53\u524D\u7B14\u8BB0\u9644\u4EF6",
+    menuActiveNoteMigrate: "\u{1F4C1} File Master\uFF1A\u4E0A\u4F20\u5F53\u524D\u7B14\u8BB0\u7684\u9644\u4EF6",
+    menuActiveNoteDownload: "\u{1F4C1} File Master\uFF1A\u4E0B\u8F7D\u5F53\u524D\u7B14\u8BB0\u7684\u670D\u52A1\u5668\u9644\u4EF6",
+    menuActiveNoteAstro: "\u{1F4C1} File Master\uFF1A\u590D\u5236\u5F53\u524D\u7B14\u8BB0\u5E76\u4F7F\u7528 WebP \u94FE\u63A5",
+    menuActiveNoteRefreshCache: "\u{1F4C1} File Master\uFF1A\u5237\u65B0\u672C\u5730\u56FE\u7247\u7F13\u5B58",
+    menuSubMigrate: "\u4E0A\u4F20\u5F53\u524D\u7B14\u8BB0\u7684\u9644\u4EF6",
+    menuSubDownload: "\u4E0B\u8F7D\u5F53\u524D\u7B14\u8BB0\u7684\u670D\u52A1\u5668\u9644\u4EF6",
+    menuSubAstro: "\u590D\u5236\u5F53\u524D\u7B14\u8BB0\u5E76\u4F7F\u7528 WebP \u94FE\u63A5",
+    menuSubRefreshCache: "\u5237\u65B0\u672C\u5730\u56FE\u7247\u7F13\u5B58",
     // 命令面板命令
-    cmdOpenHub: "\u6253\u5F00 File Master Hub",
+    cmdOpenHub: "\u6253\u5F00 File Master",
     cmdScanHealth: "\u68C0\u67E5\u5931\u6548\u94FE\u63A5",
     cmdScanOrphan: "\u67E5\u627E\u672A\u5F15\u7528\u6587\u4EF6",
     cmdScanDuplicate: "\u67E5\u627E\u91CD\u590D\u6587\u4EF6",
@@ -2379,7 +2384,7 @@ var UI_STRINGS = {
     noticeRemoteNotReady: "Enable the server and test the connection first.",
     // Quick Hub
     hubBadge: "File tools",
-    hubTitle: "File Master Hub",
+    hubTitle: "File Master",
     hubSubtitle: "Eliminate redundant attachments and broken links \u2014 instant cloud acceleration and verified migration keep your vault fast and clean.",
     catGovernance: "Vault management",
     catFiles: "Remote server",
@@ -2697,9 +2702,9 @@ var UI_STRINGS = {
     excludedFoldersDesc: "Comma-separated directory paths (e.g. templates, assets/protected). Or right-click any folder in file tree",
     excludeLockedRemoteName: "Skip protected server files",
     excludeLockedRemoteDesc: "Skip server files protected from deletion when finding unreferenced or duplicate files",
-    openHubName: "File Master Hub",
+    openHubName: "File Master",
     openHubDesc: "Check links, organize files, and view vault statistics",
-    btnOpenHub: "Open File Master Hub",
+    btnOpenHub: "Open File Master",
     // About Footer
     aboutTitle: "About File Master",
     aboutDesc: "Manage attachments and links in Obsidian, with optional self-hosted file storage and sharing.",
@@ -2715,21 +2720,26 @@ var UI_STRINGS = {
     aboutServerStatus: "Connected Server",
     aboutServerOffline: "Offline",
     // Context Menus
-    menuMigrateFolder: "File Master: Upload attachments in this folder...",
-    menuRemoveExclusion: "File Master: Include this folder in scans",
-    menuAddExclusion: "File Master: Skip this folder in scans",
-    menuUploadCloud: "File Master: Upload to server and update links",
-    menuUploadProtected: "File Master: Upload to protected server folder",
-    menuCopyRaw: "File Master: Copy original file URL ({name})",
-    menuCopyWebp: "File Master: Copy WebP URL",
-    menuDownloadToVault: "File Master: Download to vault and update links ({name})",
-    menuLockRemote: "File Master: Protect from deletion ({name})",
-    menuActiveNoteMigrate: "File Master: Upload attachments in this note",
-    menuActiveNoteDownload: "File Master: Download server files in this note",
-    menuActiveNoteAstro: "File Master: Copy this note with WebP links",
-    menuActiveNoteRefreshCache: "File Master: Refresh local image cache",
+    menuMigrateFolder: "\u{1F4C1} File Master: Upload attachments in this folder...",
+    menuRemoveExclusion: "\u{1F4C1} File Master: Include this folder in scans",
+    menuAddExclusion: "\u{1F4C1} File Master: Skip this folder in scans",
+    menuUploadCloud: "\u{1F4C1} File Master: Upload to server and update links",
+    menuUploadProtected: "\u{1F4C1} File Master: Upload to protected server folder",
+    menuCopyRaw: "\u{1F4C1} File Master: Copy original file URL ({name})",
+    menuCopyWebp: "\u{1F4C1} File Master: Copy WebP URL",
+    menuDownloadToVault: "\u{1F4C1} File Master: Download to vault and update links ({name})",
+    menuLockRemote: "\u{1F4C1} File Master: Protect from deletion ({name})",
+    menuActiveNoteGroup: "\u{1F4C1} File Master: Active note",
+    menuActiveNoteMigrate: "\u{1F4C1} File Master: Upload attachments in this note",
+    menuActiveNoteDownload: "\u{1F4C1} File Master: Download server files in this note",
+    menuActiveNoteAstro: "\u{1F4C1} File Master: Copy this note with WebP links",
+    menuActiveNoteRefreshCache: "\u{1F4C1} File Master: Refresh local image cache",
+    menuSubMigrate: "Upload attachments in this note",
+    menuSubDownload: "Download server files in this note",
+    menuSubAstro: "Copy this note with WebP links",
+    menuSubRefreshCache: "Refresh local image cache",
     // Command Palette
-    cmdOpenHub: "Open File Master Hub",
+    cmdOpenHub: "Open File Master",
     cmdScanHealth: "Check broken links",
     cmdScanOrphan: "Find unreferenced files",
     cmdScanDuplicate: "Find duplicate files",
@@ -3950,13 +3960,84 @@ function addReference(index, target, source) {
 
 // src/plugin/vault-scans.js
 var import_obsidian7 = require("obsidian");
+var MAX_PLUGIN_CONFIG_BYTES = 2 * 1024 * 1024;
+var IGNORED_PLUGIN_CONFIG_KEYS = /* @__PURE__ */ new Set(["publishedFiles", "bookmarkMetadataCache"]);
+function extractPluginConfigStrings(value, out, depth = 0) {
+  if (depth > 16 || value == null) return;
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (trimmed) out.push(trimmed);
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) extractPluginConfigStrings(item, out, depth + 1);
+    return;
+  }
+  if (typeof value === "object") {
+    for (const [key, child] of Object.entries(value)) {
+      if (depth === 0 && IGNORED_PLUGIN_CONFIG_KEYS.has(key)) continue;
+      extractPluginConfigStrings(child, out, depth + 1);
+    }
+  }
+}
+async function readPluginConfigDocuments(plugin, signal) {
+  var _a, _b, _c, _d;
+  const adapter = (_b = (_a = plugin == null ? void 0 : plugin.app) == null ? void 0 : _a.vault) == null ? void 0 : _b.adapter;
+  if (!adapter || typeof adapter.list !== "function" || typeof adapter.read !== "function") {
+    return [];
+  }
+  const configDir = String(plugin.app.vault.configDir || ".obsidian").replace(/\/+$/, "");
+  const pluginsDir = `${configDir}/plugins`;
+  const selfId = String(((_c = plugin == null ? void 0 : plugin.manifest) == null ? void 0 : _c.id) || "file-master").toLowerCase();
+  let listing;
+  try {
+    listing = await adapter.list(pluginsDir);
+  } catch (e) {
+    return [];
+  }
+  const folders = Array.isArray(listing == null ? void 0 : listing.folders) ? listing.folders : [];
+  const docs = [];
+  for (const folder of folders) {
+    if (signal == null ? void 0 : signal.aborted) throw new Error("SCAN_ABORTED");
+    const folderName = ((_d = String(folder || "").split("/").pop()) == null ? void 0 : _d.toLowerCase()) || "";
+    if (!folderName || folderName === selfId) continue;
+    const dataPath = `${folder}/data.json`;
+    try {
+      if (typeof adapter.exists === "function" && !await adapter.exists(dataPath)) {
+        continue;
+      }
+      if (typeof adapter.stat === "function") {
+        const st = await adapter.stat(dataPath);
+        if (st && typeof st.size === "number" && st.size > MAX_PLUGIN_CONFIG_BYTES) {
+          continue;
+        }
+      }
+      const raw = await adapter.read(dataPath);
+      if (!raw || raw.length > MAX_PLUGIN_CONFIG_BYTES) continue;
+      let text = raw;
+      try {
+        const parsed = JSON.parse(raw);
+        const strings = [];
+        extractPluginConfigStrings(parsed, strings, 0);
+        text = strings.join("\n");
+      } catch (e) {
+      }
+      if (text) {
+        docs.push({ file: null, path: dataPath, rawText: text });
+      }
+    } catch (e) {
+    }
+  }
+  return docs;
+}
 async function buildVaultReferenceSnapshot(plugin, scanCtx = {}) {
   var _a, _b, _c;
   const {
     signal,
     onProgress,
     freshRead = false,
-    includeDocContents = true
+    includeDocContents = true,
+    includePluginConfigs = false
   } = scanCtx || {};
   const revision = plugin.referenceRevision || 0;
   const allFiles = plugin.app.vault.getFiles();
@@ -3997,6 +4078,17 @@ async function buildVaultReferenceSnapshot(plugin, scanCtx = {}) {
       }
       for (const targetPath of Object.keys(targets || {})) {
         addReference(localReferences, targetPath, sourcePath);
+      }
+    }
+  }
+  if (includePluginConfigs) {
+    const configDocs = await readPluginConfigDocuments(plugin, signal);
+    for (const cfgDoc of configDocs) {
+      for (const target of matchLocal(cfgDoc.rawText)) {
+        addReference(localReferences, target, cfgDoc.path);
+      }
+      if (includeDocContents) {
+        docContents.push(cfgDoc);
       }
     }
   }
@@ -4051,7 +4143,8 @@ async function scanUnusedFiles(plugin, options, scanCtx = {}) {
   const snapshot = await plugin.buildVaultReferenceSnapshot({
     signal,
     onProgress,
-    includeDocContents: Boolean(options == null ? void 0 : options.scanRemote)
+    includeDocContents: Boolean(options == null ? void 0 : options.scanRemote),
+    includePluginConfigs: true
   });
   const allowedGroups = /* @__PURE__ */ new Set();
   if (options.typeNote) allowedGroups.add("note");
@@ -6455,6 +6548,38 @@ function registerContextMenus(plugin) {
               deleteLocal: plugin.settings.deleteLocalAfterMigrate
             });
           });
+        });
+      }
+      const activeFile = plugin.app.workspace.getActiveFile();
+      const isNoteOrExcalidraw = Boolean(
+        activeFile && (activeFile.extension === "md" || activeFile.extension === "excalidraw" || isExcalidrawFile2(plugin.app, activeFile))
+      );
+      if (isNoteOrExcalidraw) {
+        const addNoteActions = (targetMenu, shortLabels) => {
+          targetMenu.addItem((sub) => {
+            sub.setTitle(plugin.t(shortLabels ? "menuSubMigrate" : "menuActiveNoteMigrate")).setIcon("upload-cloud").onClick(() => migrateActiveNoteAttachments(plugin, activeFile));
+          });
+          targetMenu.addItem((sub) => {
+            sub.setTitle(plugin.t(shortLabels ? "menuSubDownload" : "menuActiveNoteDownload")).setIcon("download-cloud").onClick(() => downloadActiveNoteRemoteAttachments(plugin, activeFile));
+          });
+          targetMenu.addItem((sub) => {
+            sub.setTitle(plugin.t(shortLabels ? "menuSubAstro" : "menuActiveNoteAstro")).setIcon("external-link").onClick(() => copyActiveNoteForAstro(plugin, activeFile));
+          });
+          targetMenu.addItem((sub) => {
+            sub.setTitle(plugin.t(shortLabels ? "menuSubRefreshCache" : "menuActiveNoteRefreshCache")).setIcon("refresh-cw").onClick(async () => {
+              const res = await refreshRemoteImageCache(plugin);
+              new import_obsidian10.Notice(plugin.t("noticeCacheRefreshed", { count: res.refreshedUrls }));
+            });
+          });
+        };
+        menu.addItem((item) => {
+          item.setTitle(plugin.t("menuActiveNoteGroup")).setIcon("folder");
+          const submenu = typeof item.setSubmenu === "function" ? item.setSubmenu() : null;
+          if (submenu) {
+            addNoteActions(submenu, true);
+          } else {
+            item.onClick(() => migrateActiveNoteAttachments(plugin, activeFile));
+          }
         });
       }
     })
