@@ -1,5 +1,11 @@
 # Changelog (file-master)
 
+## [1.3.4] - 2026-12-02
+
+- Rename the Hub title from `File Master Hub` to `File Master` and add `📁` emoji prefixes to File Master menu items for visual consistency.
+- Add a `📁 File Master` submenu to the note editor right-click menu for quick attachment actions on the active note.
+- Include other Obsidian plugins' active `data.json` configurations when scanning for unused local and remote files so configured assets (logos, favicons, OG covers, watermarks) are not falsely flagged.
+
 ## [1.3.3] - 2026-12-01
 
 - Remove `:has()` selectors from mobile settings CSS to avoid Obsidian CSS lint performance warnings.
