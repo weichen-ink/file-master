@@ -2094,7 +2094,7 @@ button.fm-hub-status.is-failed:hover {
   gap: 12px;
 }
 
-.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle) {
+.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle, .wm-settings-nav) {
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
@@ -2106,7 +2106,7 @@ button.fm-hub-status.is-failed:hover {
   margin-top: 4px;
 }
 
-.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle) .setting-item-control {
+.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle, .wm-settings-nav) .setting-item-control {
   width: 100%;
   margin-top: 2px;
   padding-top: 0;
@@ -2115,7 +2115,7 @@ button.fm-hub-status.is-failed:hover {
   gap: 8px;
 }
 
-.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle) .setting-item-control :is(input[type='text'], input[type='password'], input[type='number'], input[type='url'], select, textarea) {
+.is-mobile .fm-settings .fm-settings-section>.setting-item:not(.mod-toggle, .wm-settings-nav) .setting-item-control :is(input[type='text'], input[type='password'], input[type='number'], input[type='url'], select, textarea) {
   width: 100%;
   max-width: 100%;
   flex: 1 1 100%;

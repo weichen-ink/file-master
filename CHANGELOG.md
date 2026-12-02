@@ -1,5 +1,9 @@
 # Changelog (file-master)
 
+## [1.3.7] - 2026-12-03
+
+- Restore the workspace and operation log shortcuts on mobile by keeping their chevrons in a narrow trailing column.
+
 ## [1.3.6] - 2026-12-03
 
 - Align settings headings, inputs, and navigation chevrons with Post Master, including on mobile.
