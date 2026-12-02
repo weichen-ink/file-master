@@ -1,5 +1,10 @@
 # Changelog (file-master)
 
+## [1.3.5] - 2026-12-02
+
+- Compact the folder scope picker across Broken Links, Unused Files, Duplicate Files, and Batch Migration wizards: place selected folder chips inline beside the include/exclude labels and remove redundant empty-state rows.
+- Re-open the folder autocomplete dropdown immediately when clicking the already-focused folder input after selecting a folder.
+
 ## [1.3.4] - 2026-12-02
 
 - Rename the Hub title from `File Master Hub` to `File Master` and add `📁` emoji prefixes to File Master menu items for visual consistency.

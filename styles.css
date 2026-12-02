@@ -4070,7 +4070,15 @@ button.fm-hub-status.is-failed:hover {
   gap: 6px;
 }
 
+.fm-folder-scope-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
 .fm-folder-scope-label {
+  flex-shrink: 0;
   font-size: 12px;
   font-weight: 500;
   color: var(--text-muted);
@@ -4081,12 +4089,10 @@ button.fm-hub-status.is-failed:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  min-height: 24px;
 }
 
-.fm-folder-empty-hint {
-  font-size: 12px;
-  color: var(--text-faint);
+.fm-folder-chips:empty {
+  display: none;
 }
 
 .fm-folder-chip {

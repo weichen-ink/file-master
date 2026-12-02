@@ -17,11 +17,11 @@ export function renderFolderScopeSection(parentEl, plugin, scope, options = {}) 
   const allFolderSet = new Set(allFolders);
   const commitCallbacks = [];
 
-  const renderField = (fieldKey, labelKey, placeholderKey, emptyHintKey) => {
+  const renderField = (fieldKey, labelKey, placeholderKey) => {
     const field = box.createDiv({ cls: 'fm-folder-scope-field' });
-    field.createDiv({ text: t(labelKey), cls: 'fm-folder-scope-label' });
-
-    const chipsEl = field.createDiv({ cls: 'fm-folder-chips' });
+    const headerEl = field.createDiv({ cls: 'fm-folder-scope-header' });
+    headerEl.createSpan({ text: t(labelKey), cls: 'fm-folder-scope-label' });
+    const chipsEl = headerEl.createDiv({ cls: 'fm-folder-chips' });
     const pickerWrap = field.createDiv({ cls: 'fm-folder-picker' });
     const input = pickerWrap.createEl('input', {
       type: 'text',
@@ -161,9 +161,6 @@ export function renderFolderScopeSection(parentEl, plugin, scope, options = {}) 
       chipsEl.empty();
       const list = scope[fieldKey];
       if (!list.length) {
-        if (emptyHintKey) {
-          chipsEl.createSpan({ text: t(emptyHintKey), cls: 'fm-folder-empty-hint' });
-        }
         return;
       }
       for (const folder of list) {
@@ -186,6 +183,10 @@ export function renderFolderScopeSection(parentEl, plugin, scope, options = {}) 
     };
 
     input.onfocus = () => {
+      cancelBlurTimer();
+      renderDropdown();
+    };
+    input.onclick = () => {
       cancelBlurTimer();
       renderDropdown();
     };
@@ -233,8 +234,8 @@ export function renderFolderScopeSection(parentEl, plugin, scope, options = {}) 
     renderChips();
   };
 
-  renderField('includeFolders', 'folderScopeIncludeLabel', 'folderScopeIncludePlaceholder', 'folderScopeAllVault');
-  renderField('excludeFolders', 'folderScopeExcludeLabel', 'folderScopeExcludePlaceholder', 'folderScopeNoExclude');
+  renderField('includeFolders', 'folderScopeIncludeLabel', 'folderScopeIncludePlaceholder');
+  renderField('excludeFolders', 'folderScopeExcludeLabel', 'folderScopeExcludePlaceholder');
 
   return {
     box,
