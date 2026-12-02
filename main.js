@@ -1941,7 +1941,7 @@ var UI_STRINGS = {
     excludedFoldersDesc: "\u4EE5\u9017\u53F7\u5206\u9694\u7684\u76EE\u5F55\u76F8\u5BF9\u8DEF\u5F84\uFF08\u5982 templates, protected\uFF09\u3002\u4E5F\u53EF\u76F4\u63A5\u5728\u6587\u4EF6\u6811\u53F3\u952E\u76EE\u5F55\u6DFB\u52A0\u6392\u9664",
     excludeLockedRemoteName: "\u8DF3\u8FC7\u53D7\u4FDD\u62A4\u7684\u670D\u52A1\u5668\u6587\u4EF6",
     excludeLockedRemoteDesc: "\u67E5\u627E\u672A\u5F15\u7528\u6587\u4EF6\u548C\u91CD\u590D\u6587\u4EF6\u65F6\uFF0C\u8DF3\u8FC7\u5F00\u542F\u9632\u5220\u9664\u4FDD\u62A4\u7684\u670D\u52A1\u5668\u6587\u4EF6",
-    openHubName: "File Master",
+    openHubName: "\u6253\u5F00 File Master \u5DE5\u4F5C\u53F0",
     openHubDesc: "\u68C0\u67E5\u94FE\u63A5\u3001\u6574\u7406\u6587\u4EF6\u5E76\u67E5\u770B\u77E5\u8BC6\u5E93\u6982\u89C8",
     btnOpenHub: "\u6253\u5F00 File Master",
     // 底部信息栏
@@ -2702,7 +2702,7 @@ var UI_STRINGS = {
     excludedFoldersDesc: "Comma-separated directory paths (e.g. templates, assets/protected). Or right-click any folder in file tree",
     excludeLockedRemoteName: "Skip protected server files",
     excludeLockedRemoteDesc: "Skip server files protected from deletion when finding unreferenced or duplicate files",
-    openHubName: "File Master",
+    openHubName: "Open File Master workspace",
     openHubDesc: "Check links, organize files, and view vault statistics",
     btnOpenHub: "Open File Master",
     // About Footer
@@ -13020,7 +13020,7 @@ var FileMasterSettingTab = class extends import_obsidian34.PluginSettingTab {
     var _a;
     const heading = new import_obsidian34.Setting(containerEl).setName(label);
     if (typeof heading.setHeading === "function") heading.setHeading();
-    heading.settingEl.addClass("setting-item-heading", "fm-settings-heading-row");
+    heading.settingEl.addClass("setting-item-heading", "fm-settings-heading-row", "wm-settings-heading");
     (_a = heading.descEl) == null ? void 0 : _a.remove();
     if (emoji) {
       const iconEl = heading.nameEl.createSpan({ cls: "fm-settings-heading-icon", text: emoji, attr: { "aria-hidden": "true" } });
@@ -13045,11 +13045,11 @@ var FileMasterSettingTab = class extends import_obsidian34.PluginSettingTab {
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.addClass("fm-settings");
+    containerEl.addClass("fm-settings", "wm-plugin-settings");
     const addSection = (titleKey, emoji, renderFn) => {
       const section = containerEl.createDiv({ cls: "fm-settings-nav-section" });
       this.createNativeHeading(section, this.plugin.t(titleKey), emoji);
-      const card = section.createDiv({ cls: "fm-settings-section" });
+      const card = section.createDiv({ cls: "fm-settings-section wm-settings-group" });
       renderFn(card);
       return section;
     };
@@ -13071,7 +13071,9 @@ var FileMasterSettingTab = class extends import_obsidian34.PluginSettingTab {
       const setting = this.addSettingEmoji(new import_obsidian34.Setting(containerEl).setName(this.plugin.t(label)), emoji);
       if (typeof setting.setDesc === "function") setting.setDesc(this.plugin.t(descKey));
       const row = setting.settingEl;
-      row.addClass("fm-settings-nav-item", "fm-settings-action-item");
+      row.addClass("fm-settings-nav-item", "fm-settings-action-item", "mod-action", "wm-settings-nav");
+      const chevron = setting.controlEl.createSpan({ cls: "wm-settings-chevron", attr: { "aria-hidden": "true" } });
+      (0, import_obsidian34.setIcon)(chevron, "chevron-right");
       row.setAttribute("role", "button");
       row.setAttribute("tabindex", "0");
       const open = () => {
@@ -13217,8 +13219,10 @@ var FileMasterSettingTab = class extends import_obsidian34.PluginSettingTab {
       statusBox.textContent = getCompatibilityMessage(this.plugin, compat);
     };
     let tokenInput;
+    const tokenSetting = new import_obsidian34.Setting(containerEl);
+    tokenSetting.settingEl.addClass("wm-settings-inline-control");
     this.addSettingEmoji(
-      new import_obsidian34.Setting(containerEl).setName(this.plugin.t("apiTokenName")).setDesc(this.plugin.t("apiTokenDesc")).addText((text) => {
+      tokenSetting.setName(this.plugin.t("apiTokenName")).setDesc(this.plugin.t("apiTokenDesc")).addText((text) => {
         tokenInput = text.inputEl;
         tokenInput.type = "password";
         text.setPlaceholder("API token").setValue(this.plugin.settings.apiToken).onChange(async (value) => {
@@ -13239,24 +13243,26 @@ var FileMasterSettingTab = class extends import_obsidian34.PluginSettingTab {
     const connectionRow = containerEl.createDiv({ cls: "fm-settings-connection-row" });
     statusBox = connectionRow.createDiv({ cls: "fm-server-compat-banner" });
     updateStatusBox(this.plugin.lastServerCompatStatus);
-    new import_obsidian34.Setting(connectionRow).addButton(
-      (btn) => btn.setButtonText(this.plugin.t("btnTestConn")).onClick(async () => {
-        btn.disabled = true;
-        btn.setButtonText(this.plugin.t("compatStatusChecking"));
-        statusBox.dataset.status = "pending";
-        statusBox.textContent = this.plugin.t("compatStatusChecking");
-        let compat;
-        try {
-          compat = await checkServerCompatibility(this.plugin);
-          updateStatusBox(compat);
-          new import_obsidian34.Notice(getCompatibilityMessage(this.plugin, compat));
-        } finally {
-          btn.disabled = false;
-          btn.setButtonText(this.plugin.t("btnTestConn"));
-        }
-        if (compat) this.display();
-      })
-    );
+    const button = connectionRow.createEl("button", {
+      text: this.plugin.t("btnTestConn"),
+      attr: { type: "button" }
+    });
+    button.onclick = async () => {
+      button.disabled = true;
+      button.setText(this.plugin.t("compatStatusChecking"));
+      statusBox.dataset.status = "pending";
+      statusBox.setText(this.plugin.t("compatStatusChecking"));
+      let compat;
+      try {
+        compat = await checkServerCompatibility(this.plugin);
+        updateStatusBox(compat);
+        new import_obsidian34.Notice(getCompatibilityMessage(this.plugin, compat));
+      } finally {
+        button.disabled = false;
+        button.setText(this.plugin.t("btnTestConn"));
+      }
+      if (compat) this.display();
+    };
   }
   renderCaptureSettings(captureCard) {
     this.addSettingEmoji(

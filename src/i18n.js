@@ -482,7 +482,7 @@ export const UI_STRINGS = {
     excludedFoldersDesc: '以逗号分隔的目录相对路径（如 templates, protected）。也可直接在文件树右键目录添加排除',
     excludeLockedRemoteName: '跳过受保护的服务器文件',
     excludeLockedRemoteDesc: '查找未引用文件和重复文件时，跳过开启防删除保护的服务器文件',
-    openHubName: 'File Master',
+    openHubName: '打开 File Master 工作台',
     openHubDesc: '检查链接、整理文件并查看知识库概览',
     btnOpenHub: '打开 File Master',
 
@@ -1271,7 +1271,7 @@ export const UI_STRINGS = {
     excludedFoldersDesc: 'Comma-separated directory paths (e.g. templates, assets/protected). Or right-click any folder in file tree',
     excludeLockedRemoteName: 'Skip protected server files',
     excludeLockedRemoteDesc: 'Skip server files protected from deletion when finding unreferenced or duplicate files',
-    openHubName: 'File Master',
+    openHubName: 'Open File Master workspace',
     openHubDesc: 'Check links, organize files, and view vault statistics',
     btnOpenHub: 'Open File Master',
 

@@ -15,7 +15,7 @@ export class FileMasterSettingTab extends PluginSettingTab {
   createNativeHeading(containerEl, label, emoji = '', badge = null) {
     const heading = new Setting(containerEl).setName(label);
     if (typeof heading.setHeading === 'function') heading.setHeading();
-    heading.settingEl.addClass('setting-item-heading', 'fm-settings-heading-row');
+    heading.settingEl.addClass('setting-item-heading', 'fm-settings-heading-row', 'wm-settings-heading');
     heading.descEl?.remove();
     if (emoji) {
       const iconEl = heading.nameEl.createSpan({ cls: 'fm-settings-heading-icon', text: emoji, attr: { 'aria-hidden': 'true' } });
@@ -41,12 +41,12 @@ export class FileMasterSettingTab extends PluginSettingTab {
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.addClass('fm-settings');
+    containerEl.addClass('fm-settings', 'wm-plugin-settings');
 
     const addSection = (titleKey, emoji, renderFn) => {
       const section = containerEl.createDiv({ cls: 'fm-settings-nav-section' });
       this.createNativeHeading(section, this.plugin.t(titleKey), emoji);
-      const card = section.createDiv({ cls: 'fm-settings-section' });
+      const card = section.createDiv({ cls: 'fm-settings-section wm-settings-group' });
       renderFn(card);
       return section;
     };
@@ -70,7 +70,9 @@ export class FileMasterSettingTab extends PluginSettingTab {
       const setting = this.addSettingEmoji(new Setting(containerEl).setName(this.plugin.t(label)), emoji);
       if (typeof setting.setDesc === 'function') setting.setDesc(this.plugin.t(descKey));
       const row = setting.settingEl;
-      row.addClass('fm-settings-nav-item', 'fm-settings-action-item');
+      row.addClass('fm-settings-nav-item', 'fm-settings-action-item', 'mod-action', 'wm-settings-nav');
+      const chevron = setting.controlEl.createSpan({ cls: 'wm-settings-chevron', attr: { 'aria-hidden': 'true' } });
+      setIcon(chevron, 'chevron-right');
       row.setAttribute('role', 'button');
       row.setAttribute('tabindex', '0');
       const open = () => {
@@ -258,8 +260,10 @@ export class FileMasterSettingTab extends PluginSettingTab {
     };
 
     let tokenInput;
+    const tokenSetting = new Setting(containerEl);
+    tokenSetting.settingEl.addClass('wm-settings-inline-control');
     this.addSettingEmoji(
-      new Setting(containerEl)
+      tokenSetting
         .setName(this.plugin.t('apiTokenName'))
         .setDesc(this.plugin.t('apiTokenDesc'))
         .addText((text) => {
@@ -291,26 +295,27 @@ export class FileMasterSettingTab extends PluginSettingTab {
     const connectionRow = containerEl.createDiv({ cls: 'fm-settings-connection-row' });
     statusBox = connectionRow.createDiv({ cls: 'fm-server-compat-banner' });
     updateStatusBox(this.plugin.lastServerCompatStatus);
-    new Setting(connectionRow)
-      .addButton((btn) =>
-        btn.setButtonText(this.plugin.t('btnTestConn')).onClick(async () => {
-          btn.disabled = true;
-          btn.setButtonText(this.plugin.t('compatStatusChecking'));
-          statusBox.dataset.status = 'pending';
-          statusBox.textContent = this.plugin.t('compatStatusChecking');
+    const button = connectionRow.createEl('button', {
+      text: this.plugin.t('btnTestConn'),
+      attr: { type: 'button' },
+    });
+    button.onclick = async () => {
+      button.disabled = true;
+      button.setText(this.plugin.t('compatStatusChecking'));
+      statusBox.dataset.status = 'pending';
+      statusBox.setText(this.plugin.t('compatStatusChecking'));
 
-          let compat;
-          try {
-            compat = await checkServerCompatibility(this.plugin);
-            updateStatusBox(compat);
-            new Notice(getCompatibilityMessage(this.plugin, compat));
-          } finally {
-            btn.disabled = false;
-            btn.setButtonText(this.plugin.t('btnTestConn'));
-          }
-          if (compat) this.display();
-        })
-      );
+      let compat;
+      try {
+        compat = await checkServerCompatibility(this.plugin);
+        updateStatusBox(compat);
+        new Notice(getCompatibilityMessage(this.plugin, compat));
+      } finally {
+        button.disabled = false;
+        button.setText(this.plugin.t('btnTestConn'));
+      }
+      if (compat) this.display();
+    };
   }
 
   renderCaptureSettings(captureCard) {

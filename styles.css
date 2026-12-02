@@ -2086,7 +2086,6 @@ button.fm-hub-status.is-failed:hover {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--interactive-accent) 22%, transparent);
 }
 
-.is-mobile .fm-settings .fm-settings-nav-item,
 .is-mobile .fm-settings .fm-settings-section>.setting-item.mod-toggle {
   flex-direction: row;
   align-items: center;
@@ -2122,7 +2121,6 @@ button.fm-hub-status.is-failed:hover {
   flex: 1 1 100%;
 }
 
-.is-mobile .fm-settings .fm-settings-nav-item .setting-item-control,
 .is-mobile .fm-settings .fm-settings-section>.setting-item.mod-toggle .setting-item-control {
   width: auto;
   flex: 0 0 auto;
@@ -2538,10 +2536,12 @@ button.fm-hub-status.is-failed:hover {
   padding: 14px 18px;
 }
 
-.fm-settings-connection-row .setting-item {
-  border: 0;
-  padding: 0;
+.fm-settings-connection-row > button {
   flex: 0 0 auto;
+}
+
+.is-mobile .fm-settings-connection-row > button {
+  min-height: 44px;
 }
 
 .fm-settings-connection-row .fm-server-compat-banner {
@@ -2612,10 +2612,6 @@ button.fm-hub-status.is-failed:hover {
     flex-wrap: wrap;
   }
 
-  .fm-settings-has-icon .setting-item-control {
-    padding-left: 24px;
-  }
-
   .fm-settings-section input[type='text'],
   .fm-settings-section input[type='password'] {
     flex: 1 1 auto;
@@ -2648,10 +2644,6 @@ button.fm-hub-status.is-failed:hover {
     max-width: 100%;
     justify-content: flex-start;
     flex-wrap: wrap;
-  }
-
-  .fm-settings-has-icon .setting-item-control {
-    padding-left: 24px;
   }
 
   .fm-settings-section input[type='text'],
@@ -4236,4 +4228,69 @@ button.fm-hub-status.is-failed:hover {
 
 .is-mobile .fm-ui .fm-folder-picker button.fm-folder-option {
   min-height: 44px;
+}
+
+/* Settings layout shared by File Master and Post Master. */
+.wm-plugin-settings .wm-settings-heading .setting-item-name {
+  color: var(--text-normal);
+  font-size: calc(var(--font-ui-medium, 15px) + 2px);
+  font-weight: var(--font-semibold, 600);
+}
+
+.wm-plugin-settings .wm-settings-group .setting-item-name {
+  font-size: var(--setting-item-name-size, var(--font-ui-medium, 15px));
+}
+
+.wm-plugin-settings .wm-settings-group .setting-item-description {
+  font-size: var(--font-ui-small, 13px);
+  line-height: 1.4;
+}
+
+.wm-plugin-settings .setting-item.wm-settings-nav,
+.is-mobile .wm-plugin-settings .wm-settings-group > .setting-item.wm-settings-nav {
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.wm-plugin-settings .setting-item.wm-settings-nav > .setting-item-info {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  margin-inline-end: 0;
+  align-self: center;
+}
+
+.wm-plugin-settings .wm-settings-group > .setting-item.wm-settings-nav > .setting-item-control {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 0;
+  margin: 0;
+}
+
+.wm-settings-chevron {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+.wm-settings-chevron svg {
+  width: var(--icon-size, 16px);
+  height: var(--icon-size, 16px);
+}
+
+.is-mobile .wm-plugin-settings .wm-settings-group > .setting-item.wm-settings-inline-control > .setting-item-control {
+  flex-wrap: nowrap;
+}
+
+.is-mobile .wm-plugin-settings .wm-settings-group > .setting-item.wm-settings-inline-control > .setting-item-control input {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+.is-mobile .wm-plugin-settings .wm-settings-inline-control .clickable-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  min-height: 44px;
+  justify-content: center;
 }

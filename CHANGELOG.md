@@ -1,5 +1,11 @@
 # Changelog (file-master)
 
+## [1.3.6] - 2026-12-03
+
+- Align settings headings, inputs, and navigation chevrons with Post Master, including on mobile.
+- Simplify the connection test row and remove the extra outline around its button.
+- Rename the settings shortcut to “Open File Master workspace”.
+
 ## [1.3.5] - 2026-12-02
 
 - Compact the folder scope picker across Broken Links, Unused Files, Duplicate Files, and Batch Migration wizards: place selected folder chips inline beside the include/exclude labels and remove redundant empty-state rows.
