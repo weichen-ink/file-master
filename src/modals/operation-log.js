@@ -28,71 +28,72 @@ export class OperationLogModal extends Modal {
   render() {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.addClass('fm-wizard-modal');
+    this.modalEl.addClass('fm-operation-log-dialog');
+    const panel = contentEl.createDiv({ cls: 'fm-operation-log' });
 
     modalTitle(this, this.t('opLogTitle'));
 
-    contentEl.createDiv({
-      text: this.t('opLogPathHint', { path: (this.plugin == null ? undefined : getLogFilePath(this.plugin)) || '.obsidian/plugins/file-master/operation.log' }),
-      attr: { style: 'font-size: 12px; color: var(--text-muted); margin-bottom: 12px;' }
+    panel.createEl('p', {
+      cls: 'fm-operation-log-path',
+      text: this.t('opLogPathHint', { path: this.plugin ? getLogFilePath(this.plugin) : '.obsidian/plugins/file-master/operation.log' }),
     });
 
     const allLogs = Array.isArray(this.plugin?.operationLogs) ? [...this.plugin.operationLogs].reverse() : [];
-    const errCount = allLogs.filter((e) => e.level === 'ERROR' || e.level === 'WARN').length;
-
-    const filterRow = contentEl.createDiv({
-      attr: { style: 'display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;' }
-    });
-    const chipBox = filterRow.createDiv({ attr: { style: 'display:flex; gap:6px;' } });
-
-    const allBtn = chipBox.createEl('button', {
-      text: `${this.t('opLogFilterAll')} (${allLogs.length})`,
-      cls: this.filterMode === 'all' ? 'mod-cta' : ''
-    });
-    allBtn.onclick = () => {
-      this.filterMode = 'all';
-      this.render();
-    };
-
-    const errBtn = chipBox.createEl('button', {
-      text: `${this.t('opLogFilterErrors')} (${errCount})`,
-      cls: this.filterMode === 'errors' ? 'mod-cta' : ''
-    });
-    errBtn.onclick = () => {
-      this.filterMode = 'errors';
-      this.render();
-    };
-
-    const searchInput = filterRow.createEl('input', {
+    const errCount = allLogs.filter((entry) => entry.level === 'ERROR' || entry.level === 'WARN').length;
+    const searchLabel = this.t('opLogSearchPlaceholder');
+    const searchInput = panel.createEl('input', {
       type: 'search',
-      placeholder: this.t('opLogSearchPlaceholder'),
+      placeholder: searchLabel,
       value: this.searchQuery,
-      attr: { style: 'padding: 4px 10px; border-radius: 6px; border: 1px solid var(--background-modifier-border); min-width: 190px;' }
+      attr: { 'aria-label': searchLabel },
     });
 
-    const listEl = contentEl.createDiv({
-      cls: 'fm-scroll-list',
-      attr: { style: 'max-height: 360px;' }
+    const filters = panel.createDiv({ cls: 'fm-operation-log-filters' });
+    const allBtn = filters.createEl('button', {
+      text: `${this.t('opLogFilterAll')} (${allLogs.length})`,
+      attr: { type: 'button' },
     });
-
-    searchInput.oninput = (e) => {
-      this.searchQuery = e.target.value.toLowerCase();
+    const errBtn = filters.createEl('button', {
+      text: `${this.t('opLogFilterErrors')} (${errCount})`,
+      attr: { type: 'button' },
+    });
+    const listEl = panel.createDiv({ cls: 'fm-scroll-list', attr: { 'aria-live': 'polite' } });
+    const refresh = () => {
+      allBtn.setAttribute('aria-pressed', String(this.filterMode === 'all'));
+      errBtn.setAttribute('aria-pressed', String(this.filterMode === 'errors'));
       this.renderLogList(listEl, allLogs);
     };
+    allBtn.onclick = () => {
+      this.filterMode = 'all';
+      refresh();
+    };
+    errBtn.onclick = () => {
+      this.filterMode = 'errors';
+      refresh();
+    };
+    searchInput.oninput = () => {
+      this.searchQuery = searchInput.value;
+      refresh();
+    };
+    refresh();
 
-    this.renderLogList(listEl, allLogs);
-
-    const btnRow = contentEl.createDiv({ cls: 'fm-btn-row', attr: { style: 'justify-content: space-between; flex-wrap: wrap; gap: 8px;' } });
-    const leftBtns = btnRow.createDiv({ attr: { style: 'display: flex; gap: 8px; flex-wrap: wrap;' } });
-
-    const copyBtn = leftBtns.createEl('button', { text: this.t('opLogCopyAll'), cls: 'mod-cta' });
+    const actions = panel.createDiv({ cls: 'fm-operation-log-actions' });
+    const copyBtn = actions.createEl('button', {
+      text: this.t('opLogCopyAll'),
+      attr: { type: 'button' },
+    });
+    copyBtn.disabled = allLogs.length === 0;
     copyBtn.onclick = async () => {
       const text = (this.plugin == null ? undefined : formatLogsForExport(this.plugin)) || '';
       await navigator.clipboard.writeText(text);
       new Notice(this.t('opLogCopiedNotice'));
     };
 
-    const exportBtn = leftBtns.createEl('button', { text: this.t('opLogExportFile') });
+    const exportBtn = actions.createEl('button', {
+      text: this.t('opLogExportFile'),
+      attr: { type: 'button' },
+    });
+    exportBtn.disabled = allLogs.length === 0;
     exportBtn.onclick = () => {
       const text = (this.plugin == null ? undefined : formatLogsForExport(this.plugin)) || '';
       const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
@@ -108,7 +109,12 @@ export class OperationLogModal extends Modal {
       setTimeout(() => URL.revokeObjectURL(url), 2000);
     };
 
-    const clearBtn = leftBtns.createEl('button', { text: this.t('opLogClear') });
+    const clearBtn = actions.createEl('button', {
+      cls: 'fm-operation-log-clear',
+      text: this.t('opLogClear'),
+      attr: { type: 'button' },
+    });
+    clearBtn.hidden = allLogs.length === 0;
     clearBtn.onclick = async () => {
       if (this.plugin) {
         await clearOperationLogs(this.plugin);
@@ -116,9 +122,6 @@ export class OperationLogModal extends Modal {
       new Notice(this.t('opLogClearedNotice'));
       this.render();
     };
-
-    const closeBtn = btnRow.createEl('button', { text: this.t('closeBtn') });
-    closeBtn.onclick = () => this.close();
   }
 
   renderLogList(listEl, allLogs) {
@@ -128,17 +131,17 @@ export class OperationLogModal extends Modal {
       filtered = filtered.filter((e) => e.level === 'ERROR' || e.level === 'WARN');
     }
     if (this.searchQuery) {
+      const query = this.searchQuery.toLowerCase();
       filtered = filtered.filter((e) => {
         const hay = `${e.ts || ''} ${e.level || ''} ${e.action || ''} ${e.summary || ''} ${e.details ? JSON.stringify(e.details) : ''}`.toLowerCase();
-        return hay.includes(this.searchQuery);
+        return hay.includes(query);
       });
     }
 
     if (filtered.length === 0) {
       listEl.createDiv({
-        cls: 'fm-section-box',
+        cls: 'fm-operation-log-empty',
         text: this.t('opLogEmpty'),
-        attr: { style: 'text-align: center; padding: 28px 16px; color: var(--text-muted);' }
       });
       return;
     }

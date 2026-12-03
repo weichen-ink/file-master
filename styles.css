@@ -2121,7 +2121,15 @@ button.fm-hub-status.is-failed:hover {
   flex: 1 1 100%;
 }
 
-.is-mobile .fm-settings .fm-settings-section>.setting-item.mod-toggle .setting-item-control {
+.is-mobile .fm-settings .fm-settings-section>.setting-item.mod-toggle > .setting-item-info {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  margin-inline-end: 0;
+  overflow-wrap: anywhere;
+}
+
+.is-mobile .fm-settings .fm-settings-section>.setting-item.mod-toggle > .setting-item-control {
   width: auto;
   flex: 0 0 auto;
   margin-top: 0;
@@ -3022,6 +3030,86 @@ button.fm-hub-status.is-failed:hover {
   width: 100%;
   max-width: 100%;
   max-height: calc(100dvh - env(safe-area-inset-top));
+}
+
+.is-mobile .modal.fm-ui.fm-has-chrome:is(.fm-hub-dialog, .fm-operation-log-dialog) {
+  --fm-dialog-gutter: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+  width: min(var(--fm-content-width, 800px), calc(100vw - 2 * var(--fm-dialog-gutter)));
+  max-width: 100%;
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+  border-radius: 16px;
+  padding: 14px 16px 16px;
+  overflow: hidden;
+}
+
+.is-mobile .fm-ui:is(.fm-hub-dialog, .fm-operation-log-dialog) .fm-modal-nav {
+  margin-bottom: 12px;
+}
+
+.fm-operation-log-dialog {
+  --fm-content-width: 580px;
+}
+
+.fm-operation-log {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+.fm-operation-log-path {
+  margin: 0;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.fm-operation-log-filters,
+.fm-operation-log-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fm-operation-log input[type='search'] {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  box-sizing: border-box;
+}
+
+.fm-operation-log button {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.fm-operation-log-filters button[aria-pressed='true'] {
+  color: var(--fm-brand);
+  border-color: var(--fm-brand);
+  background: var(--fm-soft);
+}
+
+.fm-operation-log .fm-scroll-list {
+  max-height: min(360px, 42dvh);
+  margin: 0;
+}
+
+.fm-operation-log-empty {
+  padding: 20px 8px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.fm-operation-log button.fm-operation-log-clear {
+  grid-column: 1 / -1;
+  justify-self: end;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-error);
+}
+
+.is-mobile .fm-operation-log :is(button, input[type='search']) {
+  min-height: 44px;
 }
 
 .fm-module-heading {

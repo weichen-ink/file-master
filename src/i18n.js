@@ -784,12 +784,12 @@ export const UI_STRINGS = {
     opLogFilterErrors: '仅警告与错误',
     opLogSearchPlaceholder: '搜索日志内容或文件名...',
     opLogEmpty: '暂无符合条件的日志记录',
-    opLogCopyAll: '📋 复制全部日志',
+    opLogCopyAll: '复制全部',
     opLogCopiedNotice: '✅ 已将诊断与操作日志复制到剪贴板',
-    opLogExportFile: '📥 导出日志文件 (.log)',
-    opLogClear: '🗑️ 清空日志',
+    opLogExportFile: '导出 .log',
+    opLogClear: '清空日志',
     opLogClearedNotice: '已清空操作日志',
-    opLogPathHint: '日志保存在插件目录（{path}），不会出现在知识库文件树或被扫描功能误扫。',
+    opLogPathHint: '日志文件 · {path}',
     cmdOpenOpLogs: '查看操作与调试日志',
 
     closeBtn: '关闭'
@@ -1573,12 +1573,12 @@ export const UI_STRINGS = {
     opLogFilterErrors: 'Warnings & errors only',
     opLogSearchPlaceholder: 'Search logs or filenames...',
     opLogEmpty: 'No matching log entries found',
-    opLogCopyAll: '📋 Copy all logs',
+    opLogCopyAll: 'Copy all',
     opLogCopiedNotice: '✅ Copied diagnostic & operation logs to clipboard',
-    opLogExportFile: '📥 Export log file (.log)',
-    opLogClear: '🗑️ Clear logs',
+    opLogExportFile: 'Export .log',
+    opLogClear: 'Clear logs',
     opLogClearedNotice: 'Cleared operation logs',
-    opLogPathHint: 'Logs are saved in the plugin folder ({path}) and will never appear in the vault tree or trigger scans.',
+    opLogPathHint: 'Log file · {path}',
     cmdOpenOpLogs: 'View operation & debug logs',
 
     closeBtn: 'Close'

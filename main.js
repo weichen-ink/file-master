@@ -2235,12 +2235,12 @@ var UI_STRINGS = {
     opLogFilterErrors: "\u4EC5\u8B66\u544A\u4E0E\u9519\u8BEF",
     opLogSearchPlaceholder: "\u641C\u7D22\u65E5\u5FD7\u5185\u5BB9\u6216\u6587\u4EF6\u540D...",
     opLogEmpty: "\u6682\u65E0\u7B26\u5408\u6761\u4EF6\u7684\u65E5\u5FD7\u8BB0\u5F55",
-    opLogCopyAll: "\u{1F4CB} \u590D\u5236\u5168\u90E8\u65E5\u5FD7",
+    opLogCopyAll: "\u590D\u5236\u5168\u90E8",
     opLogCopiedNotice: "\u2705 \u5DF2\u5C06\u8BCA\u65AD\u4E0E\u64CD\u4F5C\u65E5\u5FD7\u590D\u5236\u5230\u526A\u8D34\u677F",
-    opLogExportFile: "\u{1F4E5} \u5BFC\u51FA\u65E5\u5FD7\u6587\u4EF6 (.log)",
-    opLogClear: "\u{1F5D1}\uFE0F \u6E05\u7A7A\u65E5\u5FD7",
+    opLogExportFile: "\u5BFC\u51FA .log",
+    opLogClear: "\u6E05\u7A7A\u65E5\u5FD7",
     opLogClearedNotice: "\u5DF2\u6E05\u7A7A\u64CD\u4F5C\u65E5\u5FD7",
-    opLogPathHint: "\u65E5\u5FD7\u4FDD\u5B58\u5728\u63D2\u4EF6\u76EE\u5F55\uFF08{path}\uFF09\uFF0C\u4E0D\u4F1A\u51FA\u73B0\u5728\u77E5\u8BC6\u5E93\u6587\u4EF6\u6811\u6216\u88AB\u626B\u63CF\u529F\u80FD\u8BEF\u626B\u3002",
+    opLogPathHint: "\u65E5\u5FD7\u6587\u4EF6 \xB7 {path}",
     cmdOpenOpLogs: "\u67E5\u770B\u64CD\u4F5C\u4E0E\u8C03\u8BD5\u65E5\u5FD7",
     closeBtn: "\u5173\u95ED"
   },
@@ -2996,12 +2996,12 @@ var UI_STRINGS = {
     opLogFilterErrors: "Warnings & errors only",
     opLogSearchPlaceholder: "Search logs or filenames...",
     opLogEmpty: "No matching log entries found",
-    opLogCopyAll: "\u{1F4CB} Copy all logs",
+    opLogCopyAll: "Copy all",
     opLogCopiedNotice: "\u2705 Copied diagnostic & operation logs to clipboard",
-    opLogExportFile: "\u{1F4E5} Export log file (.log)",
-    opLogClear: "\u{1F5D1}\uFE0F Clear logs",
+    opLogExportFile: "Export .log",
+    opLogClear: "Clear logs",
     opLogClearedNotice: "Cleared operation logs",
-    opLogPathHint: "Logs are saved in the plugin folder ({path}) and will never appear in the vault tree or trigger scans.",
+    opLogPathHint: "Log file \xB7 {path}",
     cmdOpenOpLogs: "View operation & debug logs",
     closeBtn: "Close"
   }
@@ -12875,58 +12875,66 @@ var OperationLogModal = class extends FileMasterModal {
     var _a;
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.addClass("fm-wizard-modal");
+    this.modalEl.addClass("fm-operation-log-dialog");
+    const panel = contentEl.createDiv({ cls: "fm-operation-log" });
     modalTitle(this, this.t("opLogTitle"));
-    contentEl.createDiv({
-      text: this.t("opLogPathHint", { path: (this.plugin == null ? void 0 : getLogFilePath(this.plugin)) || ".obsidian/plugins/file-master/operation.log" }),
-      attr: { style: "font-size: 12px; color: var(--text-muted); margin-bottom: 12px;" }
+    panel.createEl("p", {
+      cls: "fm-operation-log-path",
+      text: this.t("opLogPathHint", { path: this.plugin ? getLogFilePath(this.plugin) : ".obsidian/plugins/file-master/operation.log" })
     });
     const allLogs = Array.isArray((_a = this.plugin) == null ? void 0 : _a.operationLogs) ? [...this.plugin.operationLogs].reverse() : [];
-    const errCount = allLogs.filter((e) => e.level === "ERROR" || e.level === "WARN").length;
-    const filterRow = contentEl.createDiv({
-      attr: { style: "display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;" }
-    });
-    const chipBox = filterRow.createDiv({ attr: { style: "display:flex; gap:6px;" } });
-    const allBtn = chipBox.createEl("button", {
-      text: `${this.t("opLogFilterAll")} (${allLogs.length})`,
-      cls: this.filterMode === "all" ? "mod-cta" : ""
-    });
-    allBtn.onclick = () => {
-      this.filterMode = "all";
-      this.render();
-    };
-    const errBtn = chipBox.createEl("button", {
-      text: `${this.t("opLogFilterErrors")} (${errCount})`,
-      cls: this.filterMode === "errors" ? "mod-cta" : ""
-    });
-    errBtn.onclick = () => {
-      this.filterMode = "errors";
-      this.render();
-    };
-    const searchInput = filterRow.createEl("input", {
+    const errCount = allLogs.filter((entry) => entry.level === "ERROR" || entry.level === "WARN").length;
+    const searchLabel = this.t("opLogSearchPlaceholder");
+    const searchInput = panel.createEl("input", {
       type: "search",
-      placeholder: this.t("opLogSearchPlaceholder"),
+      placeholder: searchLabel,
       value: this.searchQuery,
-      attr: { style: "padding: 4px 10px; border-radius: 6px; border: 1px solid var(--background-modifier-border); min-width: 190px;" }
+      attr: { "aria-label": searchLabel }
     });
-    const listEl = contentEl.createDiv({
-      cls: "fm-scroll-list",
-      attr: { style: "max-height: 360px;" }
+    const filters = panel.createDiv({ cls: "fm-operation-log-filters" });
+    const allBtn = filters.createEl("button", {
+      text: `${this.t("opLogFilterAll")} (${allLogs.length})`,
+      attr: { type: "button" }
     });
-    searchInput.oninput = (e) => {
-      this.searchQuery = e.target.value.toLowerCase();
+    const errBtn = filters.createEl("button", {
+      text: `${this.t("opLogFilterErrors")} (${errCount})`,
+      attr: { type: "button" }
+    });
+    const listEl = panel.createDiv({ cls: "fm-scroll-list", attr: { "aria-live": "polite" } });
+    const refresh = () => {
+      allBtn.setAttribute("aria-pressed", String(this.filterMode === "all"));
+      errBtn.setAttribute("aria-pressed", String(this.filterMode === "errors"));
       this.renderLogList(listEl, allLogs);
     };
-    this.renderLogList(listEl, allLogs);
-    const btnRow = contentEl.createDiv({ cls: "fm-btn-row", attr: { style: "justify-content: space-between; flex-wrap: wrap; gap: 8px;" } });
-    const leftBtns = btnRow.createDiv({ attr: { style: "display: flex; gap: 8px; flex-wrap: wrap;" } });
-    const copyBtn = leftBtns.createEl("button", { text: this.t("opLogCopyAll"), cls: "mod-cta" });
+    allBtn.onclick = () => {
+      this.filterMode = "all";
+      refresh();
+    };
+    errBtn.onclick = () => {
+      this.filterMode = "errors";
+      refresh();
+    };
+    searchInput.oninput = () => {
+      this.searchQuery = searchInput.value;
+      refresh();
+    };
+    refresh();
+    const actions = panel.createDiv({ cls: "fm-operation-log-actions" });
+    const copyBtn = actions.createEl("button", {
+      text: this.t("opLogCopyAll"),
+      attr: { type: "button" }
+    });
+    copyBtn.disabled = allLogs.length === 0;
     copyBtn.onclick = async () => {
       const text = (this.plugin == null ? void 0 : formatLogsForExport(this.plugin)) || "";
       await navigator.clipboard.writeText(text);
       new import_obsidian33.Notice(this.t("opLogCopiedNotice"));
     };
-    const exportBtn = leftBtns.createEl("button", { text: this.t("opLogExportFile") });
+    const exportBtn = actions.createEl("button", {
+      text: this.t("opLogExportFile"),
+      attr: { type: "button" }
+    });
+    exportBtn.disabled = allLogs.length === 0;
     exportBtn.onclick = () => {
       const text = (this.plugin == null ? void 0 : formatLogsForExport(this.plugin)) || "";
       const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
@@ -12941,7 +12949,12 @@ var OperationLogModal = class extends FileMasterModal {
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 2e3);
     };
-    const clearBtn = leftBtns.createEl("button", { text: this.t("opLogClear") });
+    const clearBtn = actions.createEl("button", {
+      cls: "fm-operation-log-clear",
+      text: this.t("opLogClear"),
+      attr: { type: "button" }
+    });
+    clearBtn.hidden = allLogs.length === 0;
     clearBtn.onclick = async () => {
       if (this.plugin) {
         await clearOperationLogs(this.plugin);
@@ -12949,8 +12962,6 @@ var OperationLogModal = class extends FileMasterModal {
       new import_obsidian33.Notice(this.t("opLogClearedNotice"));
       this.render();
     };
-    const closeBtn = btnRow.createEl("button", { text: this.t("closeBtn") });
-    closeBtn.onclick = () => this.close();
   }
   renderLogList(listEl, allLogs) {
     listEl.empty();
@@ -12959,16 +12970,16 @@ var OperationLogModal = class extends FileMasterModal {
       filtered = filtered.filter((e) => e.level === "ERROR" || e.level === "WARN");
     }
     if (this.searchQuery) {
+      const query = this.searchQuery.toLowerCase();
       filtered = filtered.filter((e) => {
         const hay = `${e.ts || ""} ${e.level || ""} ${e.action || ""} ${e.summary || ""} ${e.details ? JSON.stringify(e.details) : ""}`.toLowerCase();
-        return hay.includes(this.searchQuery);
+        return hay.includes(query);
       });
     }
     if (filtered.length === 0) {
       listEl.createDiv({
-        cls: "fm-section-box",
-        text: this.t("opLogEmpty"),
-        attr: { style: "text-align: center; padding: 28px 16px; color: var(--text-muted);" }
+        cls: "fm-operation-log-empty",
+        text: this.t("opLogEmpty")
       });
       return;
     }

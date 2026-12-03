@@ -1,5 +1,11 @@
 # Changelog (file-master)
 
+## [1.3.8] - 2026-12-03
+
+- Add space around the workspace and operation log dialogs on mobile.
+- Align the log search, filters, results, and actions, and simplify the empty state.
+- Keep settings toggles fully visible on narrow screens.
+
 ## [1.3.7] - 2026-12-03
 
 - Restore the workspace and operation log shortcuts on mobile by keeping their chevrons in a narrow trailing column.
